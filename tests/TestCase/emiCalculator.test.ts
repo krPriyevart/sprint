@@ -1,30 +1,3 @@
-// import { test, expect } from '@playwright/test';
-// import { EmiCalculatorPage } from '../Pages/EmiCalculatorPage';
-// import { getExcelData } from '../Utils/excelUtils';
-// import * as path from 'path';
-
-// const filePath = path.join(__dirname, '../Data/testdata.xlsx');
-
-// test('EMI Calculator Test', async ({ page }) => {
-//   const emiPage = new EmiCalculatorPage(page);
-
-//   // Fetch data from Excel
-//   const data: any = getExcelData(filePath, 'Sheet1');
-//   await emiPage.goto();
-//   for (const row of data) {
-    
-//     await emiPage.enterLoanAmount(row.LoanAmount.toString());
-//     console.log(row.Tenure.toString());
-//     console.log(row.InterestRate.toString());
-//     await emiPage.enterTenure(row.Tenure.toString());
-//     await emiPage.enterInterestRate(row.InterestRate.toString());
-//     await emiPage.clickCalculate();
-
-//     const emiValue = await emiPage.getEmiValue();
-//     console.log(`Loan: ${row.LoanAmount}, EMI: ${emiValue}`);
-    
-//   }
-// });
 import { test, expect } from '@playwright/test';
 import { EmiCalculatorPage } from '../Pages/EmiCalculatorPage';
 import { getExcelData } from '../Utils/excelUtils';
@@ -59,3 +32,56 @@ test.describe('EMI Calculator - Data Driven Tests', () => {
   });
 });
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// import { test, expect } from '@playwright/test';
+// import { EmiCalculatorPage } from '../Pages/EmiCalculatorPage';
+// import { getExcelData } from '../Utils/excelUtils';
+// import * as path from 'path';
+
+// const filePath = path.join(__dirname, '../Data/testdata.xlsx');
+
+// test('EMI Calculator Test', async ({ page }) => {
+//   const emiPage = new EmiCalculatorPage(page);
+
+//   // Fetch data from Excel
+//   const data: any = getExcelData(filePath, 'Sheet1');
+//   await emiPage.goto();
+//   for (const row of data) {
+    
+//     await emiPage.enterLoanAmount(row.LoanAmount.toString());
+//     console.log(row.Tenure.toString());
+//     console.log(row.InterestRate.toString());
+//     await emiPage.enterTenure(row.Tenure.toString());
+//     await emiPage.enterInterestRate(row.InterestRate.toString());
+//     await emiPage.clickCalculate();
+
+//     const emiValue = await emiPage.getEmiValue();
+//     console.log(`Loan: ${row.LoanAmount}, EMI: ${emiValue}`);
+    
+//   }
+// });
