@@ -42,22 +42,19 @@ test.describe('EMI Calculator - Data Driven Tests', () => {
       await emiPage.enterLoanAmount(row.LoanAmount.toString());
       await emiPage.page.waitForTimeout(500); // Wait for error to render
       await emiPage.page.locator('body').click()
-      // Negative test case: check if error is shown for invalid loan amount
-      if (Number(row.LoanAmount) < 100000 || Number(row.LoanAmount) > 1000000000) {
-      await expect.soft(emiPage.page.locator(emiPage.loanAmtErr)).toBeVisible();
-      console.log(`❌ Invalid Loan Amount: ${row.LoanAmount} - Error message displayed.`);
-      
-      }
+      await expect.soft(emiPage.page.locator(emiPage.loanAmtErr)).not.toBeVisible();
+      await page.keyboard.press('Tab') ;
+  
       await emiPage.enterTenure(row.Tenure.toString());
       await emiPage.enterInterestRate(row.InterestRate.toString());
-      if (row.PropertyFinalized) {
-        await emiPage.finalizedProperty(row.PropertyFinalized.toLowerCase(), row.City?.toLowerCase() || "");
-      }
-      // await emiPage.page.pause();
-
+      
+      await emiPage.finalizedProperty(row.PropertyFinalized, row.City?.toLowerCase() || "");
       await emiPage.clickCalculate();
+      await expect.soft(emiPage.page.locator(emiPage.yesNo)).not.toBeVisible();
+      await expect.soft(emiPage.page.locator(emiPage.empCity)).not.toBeVisible();
       const emiValue = await emiPage.getEmiValue();
       console.log(`EMI Value for Loan ${row.LoanAmount}: ${emiValue}`);
+      // await emiPage.page.pause();
     });
   });
 });

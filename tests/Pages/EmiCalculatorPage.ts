@@ -3,17 +3,25 @@ import { Page } from '@playwright/test';
 export class EmiCalculatorPage {
   readonly page: Page;
   readonly loanAmtErr: string;
+  readonly yesNo: string;
+  readonly empCity: string;
 
   constructor(page: Page) {
     this.page = page;
 
     this.loanAmtErr = '[id="amountRequiredEmiCalError"]';
+    this.yesNo = 'form [id="emiPropFinalizedError"]';
+    this.empCity = '[id="hlSelectedCityError"]'
   }
 
   
   async goto() {
     await this.page.goto('https://www.magicbricks.com/?reqFrom=OA');
+    await this.page.waitForTimeout(3000); // Wait for error to render
+
     await this.page.getByRole('link',{name:'Home Loans'}).click();
+    await this.page.waitForTimeout(1500); // Wait for error to render
+
     await this.page.locator('.drop-call',{hasText:'Explore'}).getByRole('link',{name:'Home Loan EMI Calculator'}).hover()
     await this.page.waitForTimeout(1500); // Wait for error to render
 
@@ -35,6 +43,8 @@ export class EmiCalculatorPage {
 
 
   async enterLoanAmount(amount: string) {
+    await this.page.waitForTimeout(500); // Wait for error to render
+
     await this.page.locator('#amountRequiredEmiCal').fill(amount);
   }
 
@@ -70,10 +80,14 @@ async finalizedProperty(yesNo: string, city: string = "") {
 
 
   async clickCalculate() {
+    await this.page.waitForTimeout(500); // Wait for error to render
+
     await this.page.getByRole('link',{name:"Recalculate Your EMI"}).click()
   }
 
   async getEmiValue() {
+    await this.page.waitForTimeout(500); // Wait for error to render
+
     return await this.page.textContent('#InterestAmount');
   }
 }
