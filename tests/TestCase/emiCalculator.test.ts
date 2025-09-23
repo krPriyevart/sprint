@@ -5,7 +5,11 @@ import * as path from 'path';
 
 const filePath = path.join(__dirname, '../Data/testdata.xlsx');
 const testData: any[] = getExcelData(filePath, 'Sheet1');
-
+/*
+####################################################################
+############# EMI Calculator spec file #############################
+####################################################################
+*/
 test.describe('EMI Calculator - Data Driven Tests', () => {
   testData.forEach((row, index) => {
     test(`Test Case ${index + 1}: Loan=${row.LoanAmount}, Tenure=${row.Tenure}, Interest=${row.InterestRate}`, async ({ page }) => {
@@ -14,10 +18,11 @@ test.describe('EMI Calculator - Data Driven Tests', () => {
 
       await emiPage.enterLoanAmount(row.LoanAmount.toString());
       await emiPage.page.waitForTimeout(500); // Wait for error to render
-      await emiPage.page.locator('body').click()
+      await emiPage.page.locator(emiPage.interestRate).click();
+
       await expect.soft(emiPage.page.locator(emiPage.loanAmtErr)).not.toBeVisible();
-      await page.keyboard.press('Tab') ;
-  
+        // await page.keyboard.press('Tab') ;
+
       await emiPage.enterTenure(row.Tenure.toString());
       await emiPage.enterInterestRate(row.InterestRate.toString());
       

@@ -1,8 +1,8 @@
 import { Page } from '@playwright/test';
 
 export class EmiCalculatorPage {
-  readonly page: Page;
-  // homeLone: any;
+  page: Page;
+  url: string;
   dropEmiCal :any;
   dropEmiText:any;
   amtInput : any;
@@ -42,19 +42,20 @@ export class EmiCalculatorPage {
     this.loanAmtErr = '[id="amountRequiredEmiCalError"]';
     this.yesNo = 'form [id="emiPropFinalizedError"]';
     this.empCity = '[id="hlSelectedCityError"]'
+    this.url = 'https://www.magicbricks.com/?reqFrom=OA'
   }
-
-  
+/*
+#####################################################
+###### EMI Calculator Page Object Moldel ############
+#####################################################
+*/
   async goto() {
-    await this.page.goto('https://www.magicbricks.com/?reqFrom=OA');
+    await this.page.goto(this.url);
     await this.page.waitForTimeout(3000); // Wait for error to render
-
     await this.page.getByRole('link',{name:this.homeLone}).click();
     await this.page.waitForTimeout(1500); // Wait for error to render
-
     await this.page.locator(this.dropEmiCal,{hasText:this.explore}).getByRole('link',{name:this.dropEmiText}).hover()
     await this.page.waitForTimeout(1500); // Wait for error to render
-
     // Wait for the new page (tab) when clicking EMI Calculator
     const [newPage] = await Promise.all([
     this.page.context().waitForEvent('page'), // wait for a new page to open
@@ -66,31 +67,23 @@ export class EmiCalculatorPage {
     this.page = newPage;
   await this.page.waitForSelector(this.amtInput);
     // await newPage.pause();
-    
   }
-
-
   async enterLoanAmount(amount: string) {
     await this.page.waitForTimeout(500); // Wait for error to render
-
+    await this.page.locator(this.amtInput).hover();
     await this.page.locator(this.amtInput).fill(amount);
+    await this.page.locator(this.amtInput).hover();
   }
 
 async enterTenure(tenure: string) {
   // Click the input field to show the dropdown
   await this.page.locator(this.emiTenure).fill(tenure);
-
-  // Wait for the dropdown to be visible
-  // await this.page.waitForSelector('#loan-tenure_Emi', { state: 'visible' });
-
-  // Click the desired option
-  // await this.page.locator('#loan-tenure_Emi li').filter({ hasText: tenure }).click();
 }
 
 
-  async enterInterestRate(rate: string) {
-    await this.page.fill(this.interestRate, rate);
-  }
+async enterInterestRate(rate: string) {
+  await this.page.fill(this.interestRate, rate);
+}
 async finalizedProperty(yesNo: string, city: string = "") {
   if (yesNo === "yes") {
     await this.page.locator(this.emiYes).click();
@@ -103,19 +96,12 @@ async finalizedProperty(yesNo: string, city: string = "") {
     await this.page.locator(this.emiNo).click();
   }
 }
-
-
-
-
-  async clickCalculate() {
-    await this.page.waitForTimeout(500); // Wait for error to render
-
-    await this.page.getByRole(this.link,{name:this.reCalEmi}).click()
-  }
-
+ async clickCalculate() {
+   await this.page.waitForTimeout(500); // Wait for error to render
+   await this.page.getByRole(this.link,{name:this.reCalEmi}).click()
+}
   async getEmiValue() {
     await this.page.waitForTimeout(500); // Wait for error to render
-
     return await this.page.textContent(this.inteAmt);;
   }
 }
